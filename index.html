@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2KF82HSX13"></script>
     <script>
@@ -11,6 +11,8 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#090b0d">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <title>الفيروز للتسويق العقاري | الموقع الرسمي لعقارات المنصورة الجديدة ودمياط الجديدة</title>
     <meta name="description" content="شركة الفيروز للتسويق العقاري - المرجع الأول لحجز وحدات جنة، سكن مصر، زاهية، وإسكان ساحلي. احصل على أفضل أسعار المتر وأنظمة التقسيط لعام 2026.">
@@ -22,8 +24,6 @@
     <meta property="og:description" content="ابحث عن شقتك في جنة أو سكن مصر بأفضل الأسعار وأقل أوفر. تواصل معنا للمعاينة الفورية.">
     <meta property="og:url" content="https://al-fayrouz-realestate.com/">
     <meta property="og:image" content="https://al-fayrouz-realestate.com/logo.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -49,119 +49,453 @@
     }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Montserrat:wght@900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        :root { --primary: #00838f; --secondary: #c5a012; --bg-dark: #0f1214; --card-bg: #1c2226; --sold: #ff1100; --available: #39FF14; }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; touch-action: pan-y; }
-        html, body { overflow-x: hidden; width: 100%; height: 100%; margin: 0; padding: 0; position: fixed; }
-        body { font-family: 'Cairo', sans-serif; color: #f0f0f0; background: var(--bg-dark); position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-        #loadingScreen { position: fixed; inset: 0; background: var(--bg-dark); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .loader-logo { font-family: 'Montserrat'; font-size: 35px; font-weight: 900; color: var(--secondary); animation: pulse-text 1.5s infinite ease-in-out; letter-spacing: 3px; }
-        @keyframes pulse-text { 0%, 100% { opacity: 0.3; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } }
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 50000; padding: 15px; backdrop-filter: blur(10px); align-items: center; justify-content: center; }
-        .modal-box { background: var(--card-bg); border-radius: 25px; padding: 20px; border: 1px solid var(--secondary); max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
-        .modal-box h3 { color: var(--secondary); text-align: center; margin-bottom: 20px; font-weight: 900; }
-        .m-input, .m-select { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #333; background: #000; color: #fff; font-family: 'Cairo'; font-size: 14px; text-align: right; }
+        :root {
+            --primary: #00838f;
+            --secondary: #d4af37;
+            --secondary-light: #f0cf6b;
+            --secondary-dark: #9c7a1c;
+            --secondary-glow: rgba(212, 175, 55, 0.32);
+            --bg-dark: #090b0d;
+            --card-bg: rgba(22, 27, 32, 0.94);
+            --sold: #ff2a2a;
+            --available: #00e676;
+            --fb-blue: #1877F2;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; font-family: 'Cairo', sans-serif; }
+        
+        html {
+            background-color: #090b0d !important;
+            overscroll-behavior-y: none;
+            min-height: 100%;
+        }
+
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            color: #f4f6f8;
+            background-color: #090b0d !important;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11) 0%, transparent 55%),
+                linear-gradient(180deg, #0c1014 0%, #090b0d 100%);
+            background-attachment: fixed;
+            overscroll-behavior-y: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* شاشة التحميل */
+        #loadingScreen {
+            position: fixed; inset: 0; background: #090b0d; z-index: 99999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+            transition: opacity 0.4s ease;
+        }
+        .loader-pulse { animation: pulse-logo 1.6s infinite ease-in-out; text-align: center; }
+        @keyframes pulse-logo { 0%, 100% { opacity: 0.5; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.03); } }
+
+        /* الهوية البصرية للشعار */
+        .logo-lockup {
+            display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+            user-select: none;
+        }
+        .logo-lockup svg { width: 78px; height: 74px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65)); }
+        .logo-brand-en {
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+            font-size: 27px; font-weight: 900; letter-spacing: 3.5px;
+            background: linear-gradient(180deg, #fff0b3 0%, #d4af37 52%, #9a771b 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-top: 4px; line-height: 1.1;
+        }
+        .logo-sub-en {
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+            font-size: 11px; font-weight: 800; letter-spacing: 4.5px;
+            color: #c7a442; margin-top: 3px; text-transform: uppercase;
+        }
+
+        /* النوافذ المنبثقة */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+            z-index: 50000; padding: 15px; backdrop-filter: blur(12px);
+            align-items: center; justify-content: center;
+        }
+        .modal-box {
+            background: #14181c; border-radius: 24px; padding: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.45); max-width: 460px; width: 100%;
+            max-height: 90vh; overflow-y: auto; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+        }
+        .modal-box h3 { color: var(--secondary); text-align: center; margin: 0 0 18px; font-weight: 900; font-size: 20px; }
+        .m-input, .m-select {
+            width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px;
+            border: 1px solid #2c333a; background: #0b0e11; color: #fff;
+            font-family: 'Cairo', sans-serif; font-size: 14px; text-align: right; transition: 0.2s;
+        }
+        .m-input:focus, .m-select:focus { border-color: var(--secondary); }
         .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .btn-send-data { background: var(--secondary); color: #000; width: 100%; padding: 15px; border-radius: 12px; font-weight: 900; border: none; cursor: pointer; font-size: 16px; margin-top: 10px; transition: 0.3s; }
-        .btn-send-data:disabled { background: #333; color: #666; cursor: not-allowed; opacity: 0.7; }
-        
-        #successState { display: none; text-align: center; padding: 30px 10px; animation: fadeIn 0.5s ease; }
+        .btn-send-data {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); color: #000;
+            width: 100%; padding: 14px; border-radius: 12px; font-weight: 900;
+            border: none; cursor: pointer; font-size: 16px; margin-top: 10px; transition: 0.3s;
+        }
+        .btn-send-data:disabled { background: #262b30; color: #666; cursor: not-allowed; opacity: 0.7; }
+
+        #successState { display: none; text-align: center; padding: 30px 10px; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .conf-circle { width: 80px; height: 80px; background: rgba(57, 255, 20, 0.1); border: 2px solid var(--available); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative; }
-        .conf-circle::after { content: ''; position: absolute; inset: -5px; border: 1px solid var(--available); border-radius: 50%; animation: pulse-text 1.5s infinite; opacity: 0.5; }
-        .success-icon { font-size: 35px; }
-        
-        .btn-home { background: #fff; color: #000; padding: 12px 25px; border-radius: 10px; text-decoration: none; display: inline-block; margin-top: 25px; font-weight: 900; box-shadow: 0 4px 15px rgba(255,255,255,0.2); }
-        .add-unit-btn { background: linear-gradient(135deg, rgba(197, 160, 18, 0.2), rgba(255,255,255,0.05)); border: 2px solid var(--secondary); border-radius: 15px; padding: 15px; text-align: center; cursor: pointer; margin-bottom: 20px; font-weight: 900; color: var(--secondary); }
-        .social-menu { position: fixed; bottom: 25px; left: 25px; z-index: 10000; display: flex; flex-direction: column-reverse; align-items: center; gap: 15px; }
-        .social-btn { width: 55px; height: 55px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 2px solid #fff; cursor: pointer; transition: 0.3s; z-index: 10001; }
-        .sub-menu { display: flex; flex-direction: column-reverse; gap: 12px; opacity: 0; visibility: hidden; transform: translateY(20px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .sub-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
-        .sub-item { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.4); text-decoration: none; border: 1.5px solid #fff; transition: 0.2s; }
-        .bg-wa { background: #25D366; } .bg-call { background: #34b7f1; }
-        .header-bar { padding: 50px 10px 30px; text-align: center; background: linear-gradient(to bottom, rgba(197, 160, 18, 0.05), transparent); }
-        .company-name { font-family: 'Montserrat', sans-serif; font-size: 42px; font-weight: 900; color: #fff; margin: 0; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
-        .company-subtitle { font-family: 'Reem Kufi', sans-serif; font-size: 22px; color: var(--secondary); font-weight: 700; margin-top: 10px; display: block; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-        .container { width: 100%; max-width: 450px; margin: auto; padding: 15px; }
-        .section-title { font-size: 22px; color: #fff; font-weight: 900; text-align: center; margin-bottom: 25px; }
-        .card-city { background: linear-gradient(135deg, #1c2226 0%, #252d33 100%); border-radius: 20px; padding: 30px 20px; text-align: center; border: 2px solid rgba(197, 160, 18, 0.3); cursor: pointer; margin-bottom: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.3s; }
-        .card-city h3 { font-size: 28px; font-weight: 900; color: var(--secondary); margin: 0; }
-        .card-city p { font-size: 13px; color: #888; margin-top: 8px; font-weight: 700; }
-        
-        .quick-contact-box { background: linear-gradient(135deg, #1c2226 0%, #151a1d 100%); border-radius: 20px; padding: 20px; border: 1px dashed var(--secondary); margin-top: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-        .quick-contact-box h4 { color: #fff; margin: 0 0 10px; font-size: 16px; font-weight: 900; }
-        .quick-contact-box p { color: #888; margin: 0 0 15px; font-size: 12px; font-weight: 700; }
-        .qc-form-group { display: flex; gap: 8px; flex-direction: column; }
-        .qc-input { width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid #333; background: #000; color: #fff; font-family: 'Cairo'; font-size: 14px; text-align: right; }
-        .qc-btn { background: var(--secondary); color: #000; font-weight: 900; border: none; padding: 12px 20px; border-radius: 12px; cursor: pointer; font-family: 'Cairo'; font-size: 14px; transition: 0.3s; width: 100%; }
-        .qc-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
-        .qc-error-msg { color: #ff1100; font-size: 12px; font-weight: 700; text-align: right; margin-top: 4px; display: none; }
+        .conf-circle {
+            width: 75px; height: 75px; background: rgba(0, 230, 118, 0.1);
+            border: 2px solid var(--available); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+        }
+        .btn-home {
+            background: #fff; color: #000; padding: 12px 28px; border-radius: 12px;
+            text-decoration: none; display: inline-block; margin-top: 20px; font-weight: 900;
+        }
 
-        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .card-project { background: var(--card-bg); border-radius: 15px; padding: 25px 10px; text-align: center; border: 1px solid rgba(255,255,255,0.05); cursor: pointer; font-weight: 900; transition: 0.3s; display: flex; align-items: center; justify-content: center; min-height: 80px; }
-        .apt-card { background: #1c2226; border-radius: 22px; margin-bottom: 25px; overflow: hidden; position: relative; }
-        .is-available { border-right: 8px solid var(--available); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .is-sold { border-right: 15px solid var(--sold); opacity: 0.8; filter: grayscale(0.4); }
-        .img-container { width: 100%; height: 220px; background: #000; overflow: hidden; }
-        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+        /* الهيدر */
+        .header-bar {
+            padding: 28px 15px 20px; text-align: center;
+            background: linear-gradient(to bottom, rgba(212, 175, 55, 0.09), transparent);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+        }
+        .company-subtitle {
+            font-family: 'Cairo', sans-serif; font-size: 20px; color: var(--secondary);
+            font-weight: 800; margin-top: 6px; display: block;
+        }
+
+        /* شريط الإحصائيات الحية */
+        .live-stats-bar {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px auto 0;
+            max-width: 440px;
+        }
+        .stat-chip {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(212, 175, 55, 0.28);
+            padding: 5px 13px; border-radius: 20px; font-size: 12px; font-weight: 800; color: #e2e8f0;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s;
+        }
+        .stat-chip:hover { border-color: var(--secondary); }
+        .stat-dot { width: 8px; height: 8px; background: var(--available); border-radius: 50%; box-shadow: 0 0 8px var(--available); }
+
+        /* الحاوية الرئيسية */
+        .container { width: 100%; max-width: 520px; margin: auto; padding: 16px 15px 115px; transition: max-width 0.3s ease; }
+        @media (min-width: 850px) {
+            .container.wide-mode { max-width: 980px; }
+            .apartments-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+        }
+
+        /* زر إضافة وحدة */
+        .add-unit-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
+            border: 1.5px solid rgba(212, 175, 55, 0.75); border-radius: 16px; padding: 15px;
+            text-align: center; cursor: pointer; margin-bottom: 22px; font-weight: 900;
+            color: var(--secondary-light); transition: 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .add-unit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--secondary-glow); }
+
+        .section-title { font-family: 'Cairo', sans-serif; font-size: 20px; color: #fff; font-weight: 900; text-align: center; margin-bottom: 18px; }
+
+        /* كروت المدن */
+        .card-city {
+            background: var(--card-bg);
+            border-radius: 22px; padding: 26px 20px; text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.28); cursor: pointer; margin-bottom: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .card-city::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--secondary-light), var(--secondary));
+        }
+        .card-city:hover, .card-city:active {
+            transform: translateY(-4px); border-color: var(--secondary);
+            box-shadow: 0 12px 30px var(--secondary-glow);
+        }
+        .card-city h3 { font-family: 'Cairo', sans-serif; font-size: 25px; font-weight: 900; color: var(--secondary); margin: 0; }
+        .card-city p { font-size: 13px; color: #9aa5b1; margin-top: 6px; font-weight: 700; }
+        .city-badge {
+            display: inline-block; margin-top: 10px; background: rgba(0, 230, 118, 0.12);
+            color: var(--available); padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 800;
+        }
+
+        /* صندوق التواصل السريع */
+        .quick-contact-box {
+            background: var(--card-bg); border-radius: 22px; padding: 22px;
+            border: 1px dashed rgba(212, 175, 55, 0.5); margin-top: 26px; text-align: center;
+        }
+        .quick-contact-box h4 { color: #fff; margin: 0 0 8px; font-size: 16px; font-weight: 900; }
+        .quick-contact-box p { color: #8c98a4; margin: 0 0 15px; font-size: 12px; font-weight: 700; }
+        .qc-form-group { display: flex; gap: 10px; flex-direction: column; }
+        .qc-input {
+            width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid #2c333a;
+            background: #0b0e11; color: #fff; font-family: 'Cairo', sans-serif; font-size: 14px; text-align: right;
+        }
+        .qc-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); color: #000;
+            font-weight: 900; border: none; padding: 13px 20px; border-radius: 12px;
+            cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 15px; transition: 0.3s; width: 100%;
+        }
+        .qc-btn:disabled { background: #262b30; color: #666; cursor: not-allowed; }
+        .qc-error-msg { color: #ff4d4d; font-size: 12px; font-weight: 700; text-align: right; display: none; }
+
+        /* أزرار المشاريع */
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .card-project {
+            background: var(--card-bg); border-radius: 18px; padding: 24px 12px;
+            text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
+            font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 16px; transition: 0.3s; display: flex;
+            flex-direction: column; align-items: center; justify-content: center; min-height: 95px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3); gap: 6px;
+        }
+        .card-project:hover, .card-project:active {
+            border-color: var(--secondary); color: var(--secondary); transform: translateY(-3px);
+        }
+        .proj-count-sub { font-family: 'Cairo', sans-serif; font-size: 11px; color: #8c98a4; font-weight: 700; }
+
+        /* زر الرجوع */
+        .btn-back {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; padding: 10px 20px; border-radius: 14px; font-weight: 800;
+            cursor: pointer; margin-bottom: 16px; font-family: 'Cairo', sans-serif; display: inline-flex;
+            align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .btn-back:hover { background: rgba(255,255,255,0.14); }
+
+        /* شريط التصفية السريع */
+        .quick-pills {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .quick-pills::-webkit-scrollbar { display: none; }
+        .pill-btn {
+            background: #161b20; border: 1px solid #2c333a; color: #bbb;
+            padding: 8px 15px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: 12px;
+            font-weight: 800; white-space: nowrap; cursor: pointer; transition: 0.2s;
+        }
+        .pill-btn.active {
+            background: var(--secondary); color: #000; border-color: var(--secondary);
+        }
+
+        /* كارت الوحدة العقارية */
+        .apt-card {
+            background: var(--card-bg); border-radius: 24px; margin-bottom: 22px;
+            overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.45); transition: transform 0.3s ease;
+            animation: fadeIn 0.4s ease;
+        }
+        @media (min-width: 850px) { .apt-card { margin-bottom: 0; } }
+        .apt-card:hover { transform: translateY(-4px); }
+        .is-available { border-top: 4px solid var(--available); }
+        .is-sold { border-top: 4px solid var(--sold); opacity: 0.78; }
+        
+        .img-container { width: 100%; height: 220px; background: #000; overflow: hidden; position: relative; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .apt-card:hover .img-container img { transform: scale(1.04); }
+
         .apt-content { padding: 20px; }
-        .apt-title { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 5px; }
-        .apt-location { font-size: 14px; color: var(--secondary); font-weight: 800; margin-bottom: 15px; display: block; }
-        .apt-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
-        .spec-item { background: rgba(255,255,255,0.03); padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
-        .spec-label { display: block; font-size: 10px; color: #777; font-weight: 700; margin-bottom: 2px; }
-        .spec-value { display: block; font-size: 12px; color: #eee; font-weight: 800; }
-        .price-box-container { background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px; margin-bottom: 15px; border: 1px solid rgba(197, 160, 18, 0.1); }
-        .price-line { display: flex; justify-content: space-between; margin-bottom: 5px; align-items: center; }
-        .pl-label { font-size: 12px; color: #aaa; font-weight: 700; }
-        .pl-val { font-size: 14px; color: var(--secondary); font-weight: 900; }
+        .apt-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 8px; }
+        .apt-location { font-size: 13px; color: var(--secondary); font-weight: 800; display: block; }
+        .apt-title { font-size: 19px; font-weight: 900; color: #fff; margin-top: 2px; }
         
-        .calculator-box { background: rgba(197, 160, 18, 0.04); border: 1px solid rgba(197, 160, 18, 0.2); border-radius: 12px; padding: 12px; margin-bottom: 15px; }
-        .calc-title { display: block; font-size: 12px; color: var(--secondary); font-weight: 900; margin-bottom: 8px; text-align: center; }
-        .calc-row { display: flex; flex-direction: column; margin-bottom: 8px; }
-        .calc-label-container { display: flex; justify-content: space-between; font-size: 11px; color: #bbb; margin-bottom: 4px; font-weight: 700; }
-        .calc-slider { width: 100%; -webkit-appearance: none; background: #000; height: 6px; border-radius: 3px; outline: none; accent-color: var(--secondary); }
-        .calc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--secondary); cursor: pointer; }
-        
-        .btn-preview-neon { background: var(--available); color: #000; text-align: center; padding: 16px; border-radius: 15px; cursor: pointer; font-weight: 900; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 20px rgba(57, 255, 20, 0.4); border: none; width: 100%; font-size: 16px; text-decoration: none; }
-        .hidden { display: none !important; }
-        .units-counter { background: rgba(197, 160, 18, 0.1); color: var(--secondary); text-align: center; padding: 12px; border-radius: 12px; margin-bottom: 10px; font-size: 15px; font-weight: 900; border: 1px dashed var(--secondary); }
-        .sold-badge-overlay { position: absolute; top: 15px; left: 15px; background: var(--sold); color: #fff; padding: 5px 15px; border-radius: 8px; font-weight: 900; font-size: 14px; z-index: 10; box-shadow: 0 0 15px rgba(255,17,0,0.5); }
-        
-        .search-container { margin-bottom: 15px; width: 100%; }
-        .search-input { width: 100%; padding: 14px 20px; border-radius: 15px; border: 1px solid rgba(197, 160, 18, 0.4); background: #1c2226; color: #fff; font-family: 'Cairo'; font-size: 15px; text-align: right; transition: 0.3s; }
-        .search-input:focus { border-color: var(--secondary); box-shadow: 0 0 10px rgba(197, 160, 18, 0.2); }
-        .filter-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-        .filter-select { padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #1c2226; color: #bbb; font-family: 'Cairo'; font-size: 13px; text-align: right; cursor: pointer; width: 100%; }
-        .filter-select:focus { border-color: var(--secondary); color: #fff; }
-        .filter-full-width { grid-column: span 2; }
+        .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .video-tag-badge {
+            display: inline-flex; align-items: center; gap: 4px; background: rgba(24, 119, 242, 0.18);
+            color: #6ab0ff; border: 1px solid rgba(24, 119, 242, 0.4); padding: 2px 9px;
+            border-radius: 8px; font-size: 11px; font-weight: 800;
+        }
+        .deal-tag-badge {
+            display: inline-flex; align-items: center; gap: 4px; background: rgba(212, 175, 55, 0.16);
+            color: var(--secondary-light); border: 1px solid rgba(212, 175, 55, 0.45); padding: 2px 9px;
+            border-radius: 8px; font-size: 11px; font-weight: 800;
+        }
 
-        /* 🌟 ستايل النافذة المنبثقة الشيك في منتصف الشاشة */
-        .custom-popup-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; animation: fadeInPopup 0.3s ease; }
-        .custom-popup-box { background: #1c2226; border: 2px solid var(--secondary); border-radius: 20px; padding: 30px 20px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.5); transform: scale(0.9); animation: scaleUpPopup 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        @keyframes fadeInPopup { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes scaleUpPopup { to { transform: scale(1); } }
-        .popup-icon-circle { width: 65px; height: 65px; background: rgba(197, 160, 18, 0.1); border: 2px solid var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: var(--secondary); font-size: 28px; }
-        .popup-title { font-size: 20px; font-weight: 900; color: #fff; margin: 0 0 10px; }
-        .popup-desc { font-size: 14px; color: #bbb; line-height: 1.6; margin: 0 0 20px; }
-        .popup-close-btn { background: var(--secondary); color: #000; border: none; padding: 10px 30px; border-radius: 10px; font-weight: 900; font-family: 'Cairo'; cursor: pointer; transition: 0.2s; }
+        .card-top-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .btn-icon-action {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            color: #fff; height: 36px; padding: 0 10px; border-radius: 11px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            cursor: pointer; text-decoration: none; font-size: 12px; font-weight: 800;
+            font-family: 'Cairo', sans-serif; transition: 0.2s;
+        }
+        .btn-icon-action:hover { background: rgba(212, 175, 55, 0.2); border-color: var(--secondary); }
+        .btn-icon-action.saved { background: rgba(212, 175, 55, 0.22); color: var(--secondary-light); border-color: var(--secondary); }
+        .btn-icon-action.compared { background: rgba(0, 230, 118, 0.18); color: var(--available); border-color: var(--available); }
+
+        .apt-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px; }
+        .spec-item {
+            background: rgba(0,0,0,0.3); padding: 9px 6px; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05); text-align: center;
+        }
+        .spec-label { display: block; font-size: 10px; color: #88929b; font-weight: 700; margin-bottom: 2px; }
+        .spec-value { display: block; font-size: 12px; color: #f0f4f8; font-weight: 800; }
+
+        .price-box-container {
+            background: rgba(0,0,0,0.35); padding: 14px; border-radius: 16px;
+            margin-bottom: 15px; border: 1px solid rgba(212, 175, 55, 0.18);
+        }
+        .price-line { display: flex; justify-content: space-between; margin-bottom: 6px; align-items: center; }
+        .pl-label { font-size: 12px; color: #9aa5b1; font-weight: 700; }
+        .pl-val { font-size: 14px; color: var(--secondary); font-weight: 900; }
+
+        /* الحاسبة المتطورة */
+        .calculator-box {
+            background: rgba(212, 175, 55, 0.06); border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 14px; padding: 12px; margin-bottom: 15px;
+        }
+        .calc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .calc-title { font-size: 12px; color: var(--secondary); font-weight: 900; }
+        .calc-mode-toggle {
+            background: #0b0e11; border: 1px solid #333; color: #fff; font-family: 'Cairo', sans-serif;
+            font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; cursor: pointer;
+        }
+        .calc-label-container { display: flex; justify-content: space-between; font-size: 11px; color: #bbb; margin-bottom: 5px; font-weight: 700; }
+        .calc-slider { width: 100%; -webkit-appearance: none; background: #0b0e11; height: 6px; border-radius: 3px; accent-color: var(--secondary); }
+        .calc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--secondary); cursor: pointer; }
+
+        /* أزرار الإجراءات */
+        .action-buttons-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+        
+        .btn-fb-video {
+            background: linear-gradient(135deg, #1877F2, #0d5bbd); color: #fff;
+            text-align: center; padding: 13px; border-radius: 14px; cursor: pointer;
+            font-weight: 900; display: flex; align-items: center; justify-content: center;
+            gap: 8px; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.35);
+            border: 1px solid rgba(255,255,255,0.15); width: 100%; font-size: 15px;
+            text-decoration: none; transition: 0.25s;
+        }
+        .btn-fb-video:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(24, 119, 242, 0.5); }
+
+        .btn-preview-neon {
+            background: linear-gradient(135deg, #00e676, #00c853); color: #000;
+            text-align: center; padding: 14px; border-radius: 14px; cursor: pointer;
+            font-weight: 900; display: flex; align-items: center; justify-content: center;
+            gap: 8px; box-shadow: 0 5px 20px rgba(0, 230, 118, 0.3);
+            border: none; width: 100%; font-size: 16px; text-decoration: none; transition: 0.25s;
+        }
+        .btn-preview-neon:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 230, 118, 0.45); }
+
+        .hidden { display: none !important; }
+        .units-counter {
+            background: rgba(212, 175, 55, 0.12); color: var(--secondary); text-align: center;
+            padding: 12px; border-radius: 14px; margin-bottom: 14px; font-size: 14px;
+            font-weight: 900; border: 1px dashed rgba(212, 175, 55, 0.5);
+        }
+        .sold-badge-overlay {
+            position: absolute; top: 14px; left: 14px; background: var(--sold); color: #fff;
+            padding: 5px 14px; border-radius: 10px; font-weight: 900; font-size: 13px;
+            z-index: 10; box-shadow: 0 4px 15px rgba(255,42,42,0.5);
+        }
+
+        /* شريط المقارنة العائم */
+        .compare-bar {
+            display: none; position: fixed; bottom: 22px; right: 16px; left: 86px;
+            background: #14191f; border: 1.5px solid var(--secondary); border-radius: 18px;
+            padding: 10px 14px; z-index: 9500; box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+            align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .compare-bar.show { display: flex; }
+        .compare-bar-text { font-size: 12px; font-weight: 900; color: #fff; }
+        .compare-bar-btns { display: flex; gap: 6px; }
+        .btn-cmp-open {
+            background: var(--secondary); color: #000; border: none; border-radius: 10px;
+            padding: 7px 12px; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 900; cursor: pointer;
+        }
+        .btn-cmp-clear {
+            background: rgba(255,255,255,0.08); color: #ccc; border: none; border-radius: 10px;
+            padding: 7px 10px; font-family: 'Cairo', sans-serif; font-size: 11px; font-weight: 800; cursor: pointer;
+        }
+
+        /* جدول المقارنة داخل المودال */
+        .cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .cmp-table th, .cmp-table td {
+            border: 1px solid rgba(255,255,255,0.1); padding: 9px 7px; text-align: center;
+        }
+        .cmp-table th { background: rgba(212, 175, 55, 0.14); color: var(--secondary-light); font-weight: 900; }
+        .cmp-label-col { background: rgba(0,0,0,0.35); color: #9aa5b1; font-weight: 800; width: 26%; }
+
+        /* البحث والفلاتر */
+        .search-input {
+            width: 100%; padding: 13px 18px; border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.35); background: #14181c;
+            color: #fff; font-family: 'Cairo', sans-serif; font-size: 14px; text-align: right; margin-bottom: 10px;
+        }
+        .filter-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+        .filter-select {
+            padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+            background: #14181c; color: #ccc; font-family: 'Cairo', sans-serif; font-size: 13px;
+            text-align: right; cursor: pointer; width: 100%;
+        }
+
+        /* القائمة العائمة للتواصل */
+        .social-menu { position: fixed; bottom: 22px; left: 22px; z-index: 10000; display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; }
+        .social-btn {
+            width: 54px; height: 54px; background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 2px solid #fff; cursor: pointer; transition: 0.3s;
+        }
+        .sub-menu { display: flex; flex-direction: column-reverse; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(15px); transition: 0.3s ease; }
+        .sub-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .sub-item { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1.5px solid #fff; }
+        .bg-wa { background: #25D366; } .bg-call { background: #34b7f1; }
+
+        /* بوب أب النجاح */
+        .custom-popup-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; }
+        .custom-popup-box { background: #14181c; border: 1.5px solid var(--secondary); border-radius: 22px; padding: 28px 20px; max-width: 360px; width: 100%; text-align: center; }
+        .popup-icon-circle { width: 60px; height: 60px; background: rgba(212, 175, 55, 0.12); border: 2px solid var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 26px; }
+        .popup-title { font-size: 19px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+        .popup-desc { font-size: 13px; color: #aaa; line-height: 1.6; margin-bottom: 20px; }
+        .popup-close-btn { background: var(--secondary); color: #000; border: none; padding: 10px 28px; border-radius: 10px; font-weight: 900; font-family: 'Cairo', sans-serif; cursor: pointer; }
     </style>
 </head>
-<body oncontextmenu="return false;">
-    <div id="loadingScreen"><div class="loader-logo">AL-FAYROUZ</div></div>
+<body>
+    <div id="loadingScreen">
+        <div class="loader-pulse">
+            <div class="logo-lockup">
+                <svg viewBox="0 0 100 92" fill="none">
+                    <defs>
+                        <linearGradient id="goldGradLoad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f7df8b"/>
+                            <stop offset="55%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#967216"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M28 66V30L38 22V66H28Z" fill="url(#goldGradLoad)"/>
+                    <path d="M41 66V16L53 8V66H41Z" fill="url(#goldGradLoad)"/>
+                    <path d="M56 66V26L66 19V66H56Z" fill="url(#goldGradLoad)"/>
+                    <path d="M18 70C36 67 56 61 72 45C78 39 81 31 82 24C84 36 80 51 67 62C56 71 40 72 18 70Z" fill="url(#goldGradLoad)"/>
+                    <rect x="14" y="72" width="68" height="3.5" rx="1.75" fill="url(#goldGradLoad)"/>
+                </svg>
+                <div class="logo-brand-en">AL FAYROUZ</div>
+                <div class="logo-sub-en">REAL ESTATE</div>
+            </div>
+        </div>
+    </div>
 
-    <!-- 🌟 واجهة الإشعار الشيك المضافة حديثاً في منتصف الشاشة -->
+    <!-- إشعار استلام الرقم -->
     <div id="customPopup" class="custom-popup-overlay">
         <div class="custom-popup-box">
             <div class="popup-icon-circle">✨</div>
             <div class="popup-title">تم استلام رقمك بنجاح</div>
-            <div class="popup-desc">ونتواصل معك قريبًا جداً ونقوم بالرد على كافة استفساراتكم.</div>
+            <div class="popup-desc">سيتواصل معك أحد مستشارينا العقاريين قريباً جداً للرد على كافة استفساراتك.</div>
             <button class="popup-close-btn" onclick="closeCustomPopup()">ممتاز</button>
         </div>
     </div>
 
+    <!-- نافذة مقارنة الوحدات -->
+    <div id="compareModal" class="modal-overlay" onclick="if(event.target===this) closeCompareModal()">
+        <div class="modal-box">
+            <h3>⚖️ مقارنة سريعة بين الوحدات</h3>
+            <div id="compareTableContainer"></div>
+            <button type="button" class="btn-send-data" onclick="closeCompareModal()">إغلاق المقارنة</button>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة وحدة -->
     <div id="addUnitModal" class="modal-overlay">
         <div class="modal-box">
             <div id="formContent">
@@ -204,12 +538,12 @@
                             <input type="number" id="mInstallYears" class="m-input" placeholder="سنوات التقسيط">
                         </div>
                     </div>
-                    <button id="submitBtn" class="btn-send-data" disabled onclick="submitMUnit()">إرسال للمراجعة</button>
-                    <div onclick="closeM()" style="color:#666; text-align:center; margin-top:15px; font-size:13px; cursor:pointer;">إلغاء</div>
+                    <button type="button" id="submitBtn" class="btn-send-data" disabled onclick="submitMUnit()">إرسال للمراجعة</button>
+                    <div onclick="closeM()" style="color:#777; text-align:center; margin-top:15px; font-size:13px; cursor:pointer;">إلغاء</div>
                 </form>
             </div>
             <div id="successState">
-                <div class="conf-circle"><span class="success-icon">✨</span></div>
+                <div class="conf-circle"><span style="font-size:32px;">✓</span></div>
                 <h2 style="color:var(--available); font-weight:900; margin-bottom:10px;">تم استلام بياناتك</h2>
                 <p style="color:#888; font-size:14px; line-height:1.6;">سيتم مراجعة الوحدة ونشرها فوراً<br>شكراً لثقتك في الفيروز للعقارات</p>
                 <a href="javascript:location.reload()" class="btn-home">العودة للرئيسية</a>
@@ -217,22 +551,67 @@
         </div>
     </div>
 
-    <div class="social-menu">
-        <div class="social-btn" id="mainSocialBtn" onclick="toggleSocial()"><svg viewBox="0 0 24 24" style="fill:#fff; width:28px;"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg></div>
-        <div class="sub-menu" id="subSocialMenu">
-            <a href="https://wa.me/201212229797" class="sub-item bg-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-            <a href="tel:+201212229797" class="sub-item bg-call"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg></a>
+    <!-- شريط المقارنة العائم -->
+    <div id="compareBar" class="compare-bar">
+        <div class="compare-bar-text" id="compareBarText">تم اختيار وحدتين للمقارنة</div>
+        <div class="compare-bar-btns">
+            <button type="button" class="btn-cmp-open" onclick="openCompareModal()">عرض المقارنة</button>
+            <button type="button" class="btn-cmp-clear" onclick="clearCompare()">إلغاء</button>
         </div>
     </div>
 
-    <div class="header-bar"><h1 class="company-name">Al-Fayrouz</h1><span class="company-subtitle">الفيروز للتسويق العقاري</span></div>
+    <!-- زر التواصل العائم -->
+    <div class="social-menu">
+        <div class="social-btn" id="mainSocialBtn" onclick="toggleSocial()">
+            <svg viewBox="0 0 24 24" style="fill:#000; width:26px;"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>
+        </div>
+        <div class="sub-menu" id="subSocialMenu">
+            <a href="https://wa.me/201212229797" class="sub-item bg-wa" target="_blank"><svg viewBox="0 0 24 24" style="fill:#fff; width:24px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+            <a href="tel:+201212229797" class="sub-item bg-call"><svg viewBox="0 0 24 24" style="fill:#fff; width:22px;"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg></a>
+        </div>
+    </div>
 
-    <div class="container">
+    <div class="header-bar">
+        <div class="logo-lockup">
+            <svg viewBox="0 0 100 92" fill="none">
+                <defs>
+                    <linearGradient id="goldGradHeader" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f7df8b"/>
+                        <stop offset="55%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#967216"/>
+                    </linearGradient>
+                </defs>
+                <path d="M28 66V30L38 22V66H28Z" fill="url(#goldGradHeader)"/>
+                <path d="M41 66V16L53 8V66H41Z" fill="url(#goldGradHeader)"/>
+                <path d="M56 66V26L66 19V66H56Z" fill="url(#goldGradHeader)"/>
+                <path d="M18 70C36 67 56 61 72 45C78 39 81 31 82 24C84 36 80 51 67 62C56 71 40 72 18 70Z" fill="url(#goldGradHeader)"/>
+                <rect x="14" y="72" width="68" height="3.5" rx="1.75" fill="url(#goldGradHeader)"/>
+            </svg>
+            <div class="logo-brand-en">AL FAYROUZ</div>
+            <div class="logo-sub-en">REAL ESTATE</div>
+        </div>
+        <span class="company-subtitle">الفيروز للتسويق العقاري</span>
+        <div class="live-stats-bar" id="liveStatsBar">
+            <div class="stat-chip"><span class="stat-dot"></span> <span id="totalAvailableBadge">جاري تحديث الوحدات...</span></div>
+            <div class="stat-chip" onclick="openSavedView()">⭐ <span id="savedBadgeCount">المفضلة (0)</span></div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <!-- الخطوة 1: اختيار المدينة -->
         <div id="step1">
             <div class="add-unit-btn" onclick="openM()">🏡 أضف وحدتك العقارية معنا مجاناً</div>
-            <h2 class="section-title">اختر المدينة</h2>
-            <div class="card-city" onclick="goToStep2('المنصورة الجديدة')"><h3>المنصورة الجديدة</h3><p>مستقبل الدلتا على البحر مباشرة</p></div>
-            <div class="card-city" onclick="goToStep2('دمياط الجديدة')"><h3>دمياط الجديدة</h3><p>الرقي والاستثمار المضمون</p></div>
+            <h2 class="section-title">اختر المدينة لاستعراض الوحدات</h2>
+            <div class="card-city" onclick="goToStep2('المنصورة الجديدة')">
+                <h3>المنصورة الجديدة</h3>
+                <p>مستقبل الدلتا على البحر مباشرة</p>
+                <span class="city-badge" id="count-mansoura">عرض الوحدات المتاحة</span>
+            </div>
+            <div class="card-city" onclick="goToStep2('دمياط الجديدة')">
+                <h3>دمياط الجديدة</h3>
+                <p>الرقي والاستثمار المضمون</p>
+                <span class="city-badge" id="count-damietta">عرض الوحدات المتاحة</span>
+            </div>
             
             <div class="quick-contact-box">
                 <h4>سيب رقمك وإحنا نتواصل معاك 📞</h4>
@@ -244,24 +623,32 @@
                 </div>
             </div>
         </div>
+
+        <!-- الخطوة 2: اختيار المشروع -->
         <div id="step2" class="hidden">
-            <button onclick="goBack(1)" style="background:#1c2226; border:1.5px solid #444; color:#fff; padding:10px 20px; border-radius:15px; font-weight:900; cursor:pointer; margin-bottom:20px;">رجوع</button>
+            <button class="btn-back" onclick="goBack(1)">➔ رجوع للمدن</button>
+            <h2 class="section-title" id="selectedCityTitle">اختر المشروع</h2>
             <div id="projectButtons" class="project-grid"></div>
         </div>
+
+        <!-- الخطوة 3: عرض الوحدات -->
         <div id="step3" class="hidden">
-            <button onclick="goBack(2)" style="background:#1c2226; border:1.5px solid #444; color:#fff; padding:10px 20px; border-radius:15px; font-weight:900; cursor:pointer; margin-bottom:20px;">رجوع</button>
+            <button class="btn-back" onclick="goBack(2)">➔ رجوع للمشاريع</button>
             <div id="unitCounter" class="units-counter"></div>
             
-            <div class="search-container">
-                <input type="text" id="unitSearchInput" class="search-input" placeholder="🔍 ابحث برقم العمارة، الشقة، الاتجاه، أو الدور..." oninput="filterUnits()">
+            <!-- أزرار التصفية السريعة التفاعلية -->
+            <div class="quick-pills" id="quickPills">
+                <button class="pill-btn active" onclick="setQuickFilter('all', this)">الكل</button>
+                <button class="pill-btn" onclick="setQuickFilter('available', this)">المتاح فقط 🟢</button>
+                <button class="pill-btn" onclick="setQuickFilter('saved', this)" id="pillSavedBtn">المفضلة ⭐</button>
+                <button class="pill-btn" onclick="setQuickFilter('video', this)">يوجد فيديو 🎥</button>
+                <button class="pill-btn" onclick="setQuickFilter('cash', this)">كاش فقط</button>
+                <button class="pill-btn" onclick="setQuickFilter('install', this)">أقساط</button>
             </div>
+
+            <input type="text" id="unitSearchInput" class="search-input" placeholder="🔍 ابحث برقم العمارة، الشقة، الاتجاه، أو الدور..." oninput="filterUnits()">
             
             <div class="filter-options-grid">
-                <select id="filterPayType" class="filter-select" onchange="filterUnits()">
-                    <option value="all">كل أنظمة السداد</option>
-                    <option value="cash">كاش فقط</option>
-                    <option value="install">أقساط فقط</option>
-                </select>
                 <select id="filterViewDirection" class="filter-select" onchange="filterUnits()">
                     <option value="all">كل الاتجاهات (الواجهة)</option>
                     <option value="بحري">بحري</option>
@@ -269,15 +656,15 @@
                     <option value="شرقي">شرقي</option>
                     <option value="غربي">غربي</option>
                 </select>
-                <select id="sortByOption" class="filter-select filter-full-width" onchange="filterUnits()">
-                    <option value="price-asc">السعر: من الأقل للأعلى</option>
-                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                <select id="sortByOption" class="filter-select" onchange="filterUnits()">
+                    <option value="price-asc">السعر: الأقل أولاً</option>
+                    <option value="price-desc">السعر: الأعلى أولاً</option>
                     <option value="size-desc">المساحة: الأكبر أولاً</option>
                     <option value="size-asc">المساحة: الأصغر أولاً</option>
                 </select>
             </div>
             
-            <div id="apartmentList"></div>
+            <div id="apartmentList" class="apartments-grid"></div>
         </div>
     </div>
 
@@ -285,83 +672,229 @@
         const API_URL = "https://script.google.com/macros/s/AKfycbxQsS6y6NgU_HdYXZOKsiV7xyzh7EBvYWLUeOacsqf7ERu93gnVyiOnNDUxqG6UUzcA/exec";
         const CONTACTS_API_URL = "https://script.google.com/macros/s/AKfycbxhi5xUXEqHebX7dep_gAR_XTOWDvycUChH038JtVwEXiczOeHjMtf9rmBy56Bq34vkuw/exec"; 
         const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWKx4v-nn6JEM3O4En9ELAAKvDxF-NyAnNLPS1c3dLk3Hqvx9MLK9mEfGRP0XTT33P9QC6SOLUt9jM/pub?output=csv";
+        
+        const FAVORITES_KEY = "fayrouz_favorites_1yr_v1";
+        const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
         let allData = [];
         let currentFilteredData = [];
+        let activeQuickPill = 'all';
+        let calcModes = {};
+        let compareIds = [];
 
-        function toggleSocial() { const menu = document.getElementById('subSocialMenu'); const btn = document.getElementById('mainSocialBtn'); menu.classList.toggle('active'); btn.style.transform = menu.classList.contains('active') ? 'rotate(45deg)' : 'rotate(0deg)'; }
-        
-        function validateForm() { 
-            const form = document.getElementById('unitForm'); 
-            const btn = document.getElementById('submitBtn'); 
-            const payType = document.getElementById('mPayType').value;
-            let isPayReady = false;
-            if (payType === 'كاش') isPayReady = document.getElementById('mTotalCash').value.trim() !== "";
-            else if (payType === 'أقساط') isPayReady = document.getElementById('mPaid').value.trim() !== "" && document.getElementById('mOver').value.trim() !== "" && document.getElementById('mInstallValue').value.trim() !== "" && document.getElementById('mInstallYears').value.trim() !== "";
-            btn.disabled = !(form.checkValidity() && isPayReady); 
+        function getUnitUid(row) {
+            return [
+                (row[0] || '').toString().trim(),
+                (row[1] || '').toString().trim(),
+                (row[2] || '').toString().trim(),
+                (row[3] || '').toString().trim(),
+                (row[4] || '').toString().trim()
+            ].join('|');
         }
 
-        // 🧠 تحويل الأرقام العربية الهندية (١٢٣٤) إلى الإنجليزية (1234) بشكل فوري وتنظيف المدخلات
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAVORITES_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                const now = Date.now();
+                const cleaned = {};
+                let changed = false;
+
+                for (const [uid, expiry] of Object.entries(parsed)) {
+                    if (typeof expiry === 'number' && expiry > now) {
+                        cleaned[uid] = now + ONE_YEAR_MS;
+                        changed = true;
+                    } else {
+                        changed = true;
+                    }
+                }
+                if (changed) {
+                    localStorage.setItem(FAVORITES_KEY, JSON.stringify(cleaned));
+                }
+                return cleaned;
+            } catch (e) {
+                return {};
+            }
+        }
+
+        let favoritesMap = loadFavorites();
+
+        function toggleFavorite(uid) {
+            const now = Date.now();
+            if (favoritesMap[uid]) {
+                delete favoritesMap[uid];
+            } else {
+                favoritesMap[uid] = now + ONE_YEAR_MS;
+            }
+            localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoritesMap));
+            updateSavedBadge();
+            filterUnits();
+        }
+
+        function updateSavedBadge() {
+            const count = Object.keys(favoritesMap).length;
+            const el = document.getElementById('savedBadgeCount');
+            if (el) el.innerText = `المفضلة (${count})`;
+        }
+
+        function toggleCompare(uid) {
+            const idx = compareIds.indexOf(uid);
+            if (idx > -1) {
+                compareIds.splice(idx, 1);
+            } else {
+                if (compareIds.length >= 2) {
+                    compareIds.shift();
+                }
+                compareIds.push(uid);
+            }
+            updateCompareBar();
+            filterUnits();
+        }
+
+        function clearCompare() {
+            compareIds = [];
+            updateCompareBar();
+            filterUnits();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const text = document.getElementById('compareBarText');
+            if (compareIds.length === 2) {
+                text.innerText = "تم اختيار وحدتين — جاهز للمقارنة";
+                bar.classList.add('show');
+            } else if (compareIds.length === 1) {
+                text.innerText = "اختر وحدة ثانية للمقارنة (1/2)";
+                bar.classList.add('show');
+            } else {
+                bar.classList.remove('show');
+            }
+        }
+
+        function openCompareModal() {
+            if (compareIds.length < 2) return;
+            const u1 = allData.find(r => getUnitUid(r) === compareIds[0]);
+            const u2 = allData.find(r => getUnitUid(r) === compareIds[1]);
+            if (!u1 || !u2) return;
+
+            const fmt = (v) => {
+                let num = parseFloat((v || '').toString().replace(/[^0-9.]/g, ''));
+                return isNaN(num) ? '0' : num.toLocaleString();
+            };
+            const cashOf = (r) => (parseFloat(r[6]) || 0) + (parseFloat(r[7]) || 0);
+
+            document.getElementById('compareTableContainer').innerHTML = `
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th>البند</th>
+                            <th>وحدة 1</th>
+                            <th>وحدة 2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="cmp-label-col">المشروع</td><td>${u1[1] || '--'}</td><td>${u2[1] || '--'}</td></tr>
+                        <tr><td class="cmp-label-col">العمارة / الشقة</td><td>${u1[2] || '--'} / ${u1[3] || '--'}</td><td>${u2[2] || '--'} / ${u2[3] || '--'}</td></tr>
+                        <tr><td class="cmp-label-col">المساحة</td><td>${u1[13] || '--'} م²</td><td>${u2[13] || '--'} م²</td></tr>
+                        <tr><td class="cmp-label-col">الدور / الاتجاه</td><td>${u1[4] || '--'} • ${u1[5] || '--'}</td><td>${u2[4] || '--'} • ${u2[5] || '--'}</td></tr>
+                        <tr><td class="cmp-label-col">المدفوع</td><td>${fmt(u1[6])} ج.م</td><td>${fmt(u2[6])} ج.م</td></tr>
+                        <tr><td class="cmp-label-col">الأوفر</td><td>+${fmt(u1[7])} ج.م</td><td>+${fmt(u2[7])} ج.م</td></tr>
+                        <tr><td class="cmp-label-col">المطلوب كاش</td><td style="color:var(--available);font-weight:900;">${fmt(cashOf(u1))} ج.م</td><td style="color:var(--available);font-weight:900;">${fmt(cashOf(u2))} ج.م</td></tr>
+                        <tr><td class="cmp-label-col">السنوات / القسط</td><td>${(parseInt(u1[9])||0) > 0 ? u1[9]+' سنة / '+fmt(u1[10]) : 'كاش'}</td><td>${(parseInt(u2[9])||0) > 0 ? u2[9]+' سنة / '+fmt(u2[10]) : 'كاش'}</td></tr>
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('compareModal').style.display = 'flex';
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').style.display = 'none';
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentCell = '';
+            let insideQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (char === '"' && insideQuotes && nextChar === '"') {
+                    currentCell += '"';
+                    i++;
+                } else if (char === '"') {
+                    insideQuotes = !insideQuotes;
+                } else if (char === ',' && !insideQuotes) {
+                    currentRow.push(currentCell.trim());
+                    currentCell = '';
+                } else if ((char === '\r' || char === '\n') && !insideQuotes) {
+                    if (char === '\r' && nextChar === '\n') i++;
+                    currentRow.push(currentCell.trim());
+                    if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
+                    currentRow = [];
+                    currentCell = '';
+                } else {
+                    currentCell += char;
+                }
+            }
+            if (currentCell !== '' || currentRow.length > 0) {
+                currentRow.push(currentCell.trim());
+                rows.push(currentRow);
+            }
+            return rows.slice(1);
+        }
+
+        function toggleSocial() {
+            const menu = document.getElementById('subSocialMenu');
+            const btn = document.getElementById('mainSocialBtn');
+            menu.classList.toggle('active');
+            btn.style.transform = menu.classList.contains('active') ? 'rotate(45deg)' : 'rotate(0deg)';
+        }
+
         function convertArabicNumbers(str) {
             const arabicNums = [/٠/g, /١/g, /٢/g, /٣/g, /٤/g, /٥/g, /٦/g, /٧/g, /٨/g, /٩/g];
-            for (let i = 0; i < 10; i++) {
-                str = str.replace(arabicNums[i], i);
-            }
-            return str.replace(/[^0-9+]/g, ''); // إزالة الحروف تماماً وترك الأرقام وعلامة الزائد
+            for (let i = 0; i < 10; i++) str = str.replace(arabicNums[i], i);
+            return str.replace(/[^0-9+]/g, '');
         }
 
-        // 🧠 دالة الذكاء الاصطناعي البرمجي للتحقق الذكي من أرقام الهواتف (مصر، السعودية والخليج)
         function cleanAndValidatePhone(inputVal) {
             let cleaned = convertArabicNumbers(inputVal.trim());
             let errorMsg = "";
             let isValid = false;
 
-            if (cleaned.length < 7) {
-                return { isValid: false, cleaned, errorMsg: "برجاء كتابة رقم هاتف صحيح" };
-            }
+            if (cleaned.length < 7) return { isValid: false, cleaned, errorMsg: "برجاء كتابة رقم هاتف صحيح" };
 
-            // 🇪🇬 حالة الرقم المصري
             if (cleaned.startsWith("01") || cleaned.startsWith("1") || cleaned.startsWith("+20") || cleaned.startsWith("20")) {
                 let pureNumber = cleaned;
                 if (pureNumber.startsWith("+20")) pureNumber = pureNumber.substring(3);
                 else if (pureNumber.startsWith("20")) pureNumber = pureNumber.substring(2);
-                else if (pureNumber.startsWith("01")) pureNumber = pureNumber.substring(1); // الحساب بدون الصفر
+                else if (pureNumber.startsWith("01")) pureNumber = pureNumber.substring(1);
 
-                if (pureNumber.startsWith("10") || pureNumber.startsWith("11") || pureNumber.startsWith("12") || pureNumber.startsWith("15") || pureNumber.startsWith("14")) {
-                    if (pureNumber.length < 10) {
-                        errorMsg = `الرقم ناقص! رقم المحمول المصري يتكون من 11 رقم، كتبت أنت ${pureNumber.length + 1} أرقام فقط.`;
-                    } else if (pureNumber.length > 10) {
-                        errorMsg = "الرقم زائد عن الحد المطلوب للمحمول المصري.";
-                    } else {
-                        isValid = true;
-                        cleaned = "0" + pureNumber; // توحيد الصيغة للشيت لتصبح دائماً ببدء 01
-                    }
+                if (["10", "11", "12", "15", "14"].some(p => pureNumber.startsWith(p))) {
+                    if (pureNumber.length < 10) errorMsg = `الرقم ناقص! المحمول المصري 11 رقم، كتبت ${pureNumber.length + 1} أرقام فقط.`;
+                    else if (pureNumber.length > 10) errorMsg = "الرقم زائد عن الحد المطلوب للمحمول المصري.";
+                    else { isValid = true; cleaned = "0" + pureNumber; }
                 } else {
                     errorMsg = "رقم مصري غير صحيح، يجب أن يبدأ بـ 010، 011، 012، أو 015";
                 }
-            } 
-            // 🇸🇦 حالة الرقم السعودي
-            else if (cleaned.startsWith("05") || cleaned.startsWith("5") || cleaned.startsWith("+966") || cleaned.startsWith("966")) {
+            } else if (cleaned.startsWith("05") || cleaned.startsWith("5") || cleaned.startsWith("+966") || cleaned.startsWith("966")) {
                 let pureNumber = cleaned;
                 if (pureNumber.startsWith("+966")) pureNumber = pureNumber.substring(4);
                 else if (pureNumber.startsWith("966")) pureNumber = pureNumber.substring(3);
                 else if (pureNumber.startsWith("05")) pureNumber = pureNumber.substring(1);
 
                 if (pureNumber.startsWith("5")) {
-                    if (pureNumber.length < 9) {
-                        errorMsg = `الرقم السعودي ناقص! رقم الجوال يجب أن يكون 10 أرقام بالصفر الإضافي.`;
-                    } else if (pureNumber.length > 9) {
-                        errorMsg = "الرقم زائد عن الحد المطلوب للجوال السعودي.";
-                    } else {
-                        isValid = true;
-                        cleaned = "+966" + pureNumber; // توحيد الصيغة الدولية للسعودية
-                    }
+                    if (pureNumber.length < 9) errorMsg = `الرقم السعودي ناقص! يجب أن يكون 10 أرقام بالصفر.`;
+                    else if (pureNumber.length > 9) errorMsg = "الرقم زائد عن الحد المطلوب للجوال السعودي.";
+                    else { isValid = true; cleaned = "+966" + pureNumber; }
                 } else {
                     errorMsg = "رقم جوال سعودي غير صحيح، يجب أن يبدأ بـ 05";
                 }
-            } 
-            // 🌍 أي شبكة خليجية أو دولية أخرى كتبت المفتاح الدولي مباشرة
-            else if (cleaned.startsWith("+") || cleaned.length >= 8) {
-                isValid = true; // نمرره كدولي سليم طالما طويل كفاية وبدأ بمفتاح أو بدون
+            } else if (cleaned.startsWith("+") || cleaned.length >= 8) {
+                isValid = true;
             } else {
                 errorMsg = "تأكد من كتابة رقم الهاتف بالصيغة الصحيحة (مثل 010... بمصر أو 05... بالسعودية)";
             }
@@ -374,65 +907,52 @@
             const btn = document.getElementById('qcSubmitBtn');
             const errorDiv = document.getElementById('qcError');
             
-            // فلترة الحروف فوراً ومنع ظهورها داخل مربع الكتابة
             let clearedChars = convertArabicNumbers(input.value);
-            if (input.value !== clearedChars) {
-                input.value = clearedChars;
-            }
+            if (input.value !== clearedChars) input.value = clearedChars;
 
             if (input.value.trim() === "") {
-                errorDiv.style.display = "none";
-                btn.disabled = true;
-                return;
+                errorDiv.style.display = "none"; btn.disabled = true; return;
             }
 
             const check = cleanAndValidatePhone(input.value);
             if (check.isValid) {
-                errorDiv.style.display = "none";
-                btn.disabled = false;
+                errorDiv.style.display = "none"; btn.disabled = false;
             } else {
-                errorDiv.innerText = check.errorMsg;
-                errorDiv.style.display = "block";
-                btn.disabled = true; // يظل القفل مفعل لو الرقم فيه عيب أو ناقص
+                errorDiv.innerText = check.errorMsg; errorDiv.style.display = "block"; btn.disabled = true;
             }
         }
 
-        // 🌟 فتح وقفل واجهة الـ Popup الشيك في منتصف الشاشة بالكامل
-        function showCustomPopup() {
-            document.getElementById('customPopup').style.display = 'flex';
-        }
-        function closeCustomPopup() {
-            document.getElementById('customPopup').style.display = 'none';
-        }
+        function showCustomPopup() { document.getElementById('customPopup').style.display = 'flex'; }
+        function closeCustomPopup() { document.getElementById('customPopup').style.display = 'none'; }
 
         async function submitQuickContact() {
             const btn = document.getElementById('qcSubmitBtn');
             const input = document.getElementById('qcPhoneInput');
             const originalText = btn.innerText;
-            
             const check = cleanAndValidatePhone(input.value);
-            if (!check.isValid) return; // حماية إضافية
+            if (!check.isValid) return;
 
-            btn.disabled = true; btn.innerText = "جاري...";
-            
+            btn.disabled = true; btn.innerText = "جاري الإرسال...";
             const params = new URLSearchParams();
             params.append('action', 'addContact');
-            params.append('phone', check.cleaned); // إرسال الرقم المنظف والكامل والمترجم للإنجليزية
-            params.append('date', new Date().toLocaleString('ae', {timeZone: 'Africa/Cairo'}));
+            params.append('phone', check.cleaned);
+            params.append('date', new Date().toLocaleString('ar-EG', {timeZone: 'Africa/Cairo'}));
 
             try {
-                await fetch(CONTACTS_API_URL, { 
-                    method: 'POST', 
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: params.toString()
-                });
-                showCustomPopup(); // ظهور الواجهة الشيك في المنتصف فوراً
-                input.value = ""; btn.innerText = originalText; btn.disabled = true;
-            } catch(e) {
-                showCustomPopup(); // احتياطي في حالات النجاح الصامت للـ no-cors
-                input.value = ""; btn.innerText = originalText; btn.disabled = true;
-            }
+                await fetch(CONTACTS_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() });
+            } catch(e) {}
+            showCustomPopup();
+            input.value = ""; btn.innerText = originalText; btn.disabled = true;
+        }
+
+        function validateForm() { 
+            const form = document.getElementById('unitForm'); 
+            const btn = document.getElementById('submitBtn'); 
+            const payType = document.getElementById('mPayType').value;
+            let isPayReady = false;
+            if (payType === 'كاش') isPayReady = document.getElementById('mTotalCash').value.trim() !== "";
+            else if (payType === 'أقساط') isPayReady = document.getElementById('mPaid').value.trim() !== "" && document.getElementById('mOver').value.trim() !== "" && document.getElementById('mInstallValue').value.trim() !== "" && document.getElementById('mInstallYears').value.trim() !== "";
+            btn.disabled = !(form.checkValidity() && isPayReady); 
         }
 
         function openM() { document.getElementById('addUnitModal').style.display = 'flex'; document.getElementById('formContent').style.display = 'block'; document.getElementById('successState').style.display = 'none'; }
@@ -470,7 +990,8 @@
 
         async function submitMUnit() {
             const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.innerText = "جاري الإرسال...";
-            showSuccess();
+            document.getElementById('formContent').style.display = 'none';
+            document.getElementById('successState').style.display = 'block';
             let finalPaid = document.getElementById('mPayType').value === 'كاش' ? document.getElementById('mTotalCash').value : document.getElementById('mPaid').value;
             let fullProject = document.getElementById('mProject').value;
             if(!document.getElementById('mZone').classList.contains('hidden')) fullProject += " - " + document.getElementById('mZone').value;
@@ -478,38 +999,94 @@
             try { await fetch(API_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }); } catch(e) {}
         }
 
-        function showSuccess() { document.getElementById('formContent').style.display = 'none'; document.getElementById('successState').style.display = 'block'; }
+        function updateLiveCounters() {
+            if (!allData || allData.length === 0) return;
+            const validUnits = allData.filter(r => {
+                if (!r[0]) return false;
+                let st = (r[11]||"").toString().trim();
+                return st !== "تحت المراجعة" && st !== "لمعرض بعد" && st !== "لم تعرض بعد" && !st.includes("بيع") && !st.includes("تعاقد");
+            });
+            const mansouraCount = validUnits.filter(r => (r[0]||"").trim() === 'المنصورة الجديدة').length;
+            const damiettaCount = validUnits.filter(r => (r[0]||"").trim() === 'دمياط الجديدة').length;
+
+            document.getElementById('totalAvailableBadge').innerText = `متاح الآن ${validUnits.length} وحدة عقارية`;
+            document.getElementById('count-mansoura').innerText = `${mansouraCount} وحدة متاحة حالياً`;
+            document.getElementById('count-damietta').innerText = `${damiettaCount} وحدة متاحة حالياً`;
+            updateSavedBadge();
+        }
 
         async function fetchD() {
-            const cached = localStorage.getItem('fayrouz_cache');
-            if (cached) { allData = JSON.parse(cached); document.getElementById('loadingScreen').style.display = 'none'; if(window.currentKw) render(window.currentKw); }
+            const cached = localStorage.getItem('fayrouz_cache_v4');
+            if (cached) {
+                allData = JSON.parse(cached);
+                updateLiveCounters();
+                document.getElementById('loadingScreen').style.display = 'none';
+                if(window.currentKw) render(window.currentKw, activeQuickPill === 'saved');
+            }
             try {
                 const response = await fetch(`${CSV_URL}&cb=${Date.now()}`);
                 const text = await response.text();
-                const newData = text.split('\n').map(row => row.split(',')).slice(1);
-                allData = newData;
-                localStorage.setItem('fayrouz_cache', JSON.stringify(allData));
-                if(window.currentKw) render(window.currentKw);
+                allData = parseCSV(text);
+                localStorage.setItem('fayrouz_cache_v4', JSON.stringify(allData));
+                updateLiveCounters();
+                if(window.currentKw) render(window.currentKw, activeQuickPill === 'saved');
                 document.getElementById('loadingScreen').style.display = 'none';
             } catch(e) { document.getElementById('loadingScreen').style.display = 'none'; }
         }
 
-        function render(kw) {
+        function getFacebookVideoUrl(row) {
+            const candidates = [row[12], row[13], row[14], row[16]];
+            for (let cell of candidates) {
+                if (!cell) continue;
+                let val = cell.toString().trim();
+                if (val.includes('facebook.com') || val.includes('fb.watch') || val.includes('fb.com')) {
+                    if (!val.startsWith('http://') && !val.startsWith('https://')) val = 'https://' + val;
+                    return val;
+                }
+            }
+            return '';
+        }
+
+        function setQuickFilter(type, btnElement) {
+            activeQuickPill = type;
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+            filterUnits();
+        }
+
+        function openSavedView() {
+            switchStep('step3', true);
+            window.currentKw = 'الكل';
+            currentFilteredData = allData.filter(r => {
+                if (!r[0]) return false;
+                let st = (r[11]||"").toString().trim();
+                return st !== "تحت المراجعة" && st !== "لمعرض بعد" && st !== "لم تعرض بعد";
+            });
+            activeQuickPill = 'saved';
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('pillSavedBtn').classList.add('active');
+            filterUnits();
+        }
+
+        function render(kw, keepSavedFilter = false) {
             window.currentKw = kw;
             document.getElementById('unitSearchInput').value = '';
-            document.getElementById('filterPayType').value = 'all';
             document.getElementById('filterViewDirection').value = 'all';
             document.getElementById('sortByOption').value = 'price-asc';
+            activeQuickPill = keepSavedFilter ? 'saved' : 'all';
+            document.querySelectorAll('.pill-btn').forEach((b) => {
+                b.classList.toggle('active', keepSavedFilter ? b.id === 'pillSavedBtn' : b.innerText.includes('الكل'));
+            });
             
             if(allData.length === 0) { 
-                document.getElementById('apartmentList').innerHTML = '<div style="text-align:center; padding:50px; color:#888;">جاري تحميل الوحدات...</div>'; 
+                document.getElementById('apartmentList').innerHTML = '<div style="text-align:center; padding:50px; color:#888; grid-column:span 2;">جاري تحميل الوحدات...</div>'; 
                 return; 
             }
             
             currentFilteredData = allData.filter(r => {
                 if(!r[0]) return false;
-                let cityMatch = (r[0]||"").toString().trim() === window.curCity;
-                let projMatch = (r[1]||"").toString().includes(kw);
+                let cityMatch = !window.curCity || (r[0]||"").toString().trim() === window.curCity;
+                let projMatch = !kw || kw === 'الكل' || (r[1]||"").toString().includes(kw);
                 let status = (r[11]||"").toString().trim();
                 return cityMatch && projMatch && status !== "تحت المراجعة" && status !== "لمعرض بعد" && status !== "لم تعرض بعد";
             });
@@ -517,21 +1094,32 @@
             filterUnits();
         }
 
+        window.toggleCalcMode = function(index, totalRemaining) {
+            calcModes[index] = calcModes[index] === 'quarter' ? 'year' : 'quarter';
+            const btn = document.getElementById(`calc-mode-btn-${index}`);
+            btn.innerText = calcModes[index] === 'quarter' ? 'ربع سنوي ⇄' : 'سنوي ⇄';
+            configureInteractiveInstallment(index, totalRemaining);
+        }
+
         window.configureInteractiveInstallment = function(index, totalRemaining) {
             const yearsSlider = document.getElementById(`slider-years-${index}`);
             const yearsValueText = document.getElementById(`val-years-${index}`);
             const resultText = document.getElementById(`calc-result-${index}`);
-            
             let currentYears = parseInt(yearsSlider.value);
             yearsValueText.innerText = currentYears + " سنوات";
             
-            let newInstallValue = Math.round(totalRemaining / currentYears);
-            resultText.innerText = newInstallValue.toLocaleString() + " ج.م / سنوياً";
+            let mode = calcModes[index] || 'year';
+            if (mode === 'quarter') {
+                let qVal = Math.round(totalRemaining / (currentYears * 4));
+                resultText.innerText = qVal.toLocaleString() + " ج.م / ربع سنوي";
+            } else {
+                let yVal = Math.round(totalRemaining / currentYears);
+                resultText.innerText = yVal.toLocaleString() + " ج.م / سنوياً";
+            }
         }
 
         function filterUnits() {
             let searchText = document.getElementById('unitSearchInput').value.toLowerCase().trim();
-            let payTypeFilter = document.getElementById('filterPayType').value;
             let directionFilter = document.getElementById('filterViewDirection').value;
             let sortOption = document.getElementById('sortByOption').value;
 
@@ -540,12 +1128,19 @@
                 let apt = (r[3] || "").toString().toLowerCase();
                 let floor = (r[4] || "").toString().toLowerCase();
                 let view = (r[5] || "").toString().toLowerCase();
-                return bld.includes(searchText) || apt.includes(searchText) || floor.includes(searchText) || view.includes(searchText);
+                let proj = (r[1] || "").toString().toLowerCase();
+                return bld.includes(searchText) || apt.includes(searchText) || floor.includes(searchText) || view.includes(searchText) || proj.includes(searchText);
             });
 
-            if (payTypeFilter === 'cash') {
+            if (activeQuickPill === 'available') {
+                result = result.filter(r => !(r[11]||"").includes("بيع") && !(r[11]||"").includes("تعاقد"));
+            } else if (activeQuickPill === 'saved') {
+                result = result.filter(r => Boolean(favoritesMap[getUnitUid(r)]));
+            } else if (activeQuickPill === 'video') {
+                result = result.filter(r => getFacebookVideoUrl(r) !== '');
+            } else if (activeQuickPill === 'cash') {
                 result = result.filter(r => (parseInt(r[9]) || 0) === 0);
-            } else if (payTypeFilter === 'install') {
+            } else if (activeQuickPill === 'install') {
                 result = result.filter(r => (parseInt(r[9]) || 0) > 0);
             }
 
@@ -576,13 +1171,35 @@
             buildHtmlList(result);
         }
 
+        function extractDriveImage(url) {
+            if (!url || !url.includes('drive.google.com')) return url;
+            const idMatch = url.match(/[-\w]{25,}/);
+            return idMatch ? `https://drive.google.com/thumbnail?sz=1000&id=${idMatch[0]}` : url;
+        }
+
         function buildHtmlList(dataArray) {
             const list = document.getElementById('apartmentList');
-            document.getElementById('unitCounter').innerText = `متاح ${dataArray.filter(r => !r[11].includes("بيع") && !r[11].includes("تعاقد")).length} وحدة حالياً`;
+            const availableCount = dataArray.filter(r => !(r[11]||"").includes("بيع") && !(r[11]||"").includes("تعاقد")).length;
+            document.getElementById('unitCounter').innerText = activeQuickPill === 'saved'
+                ? `وحداتك المحفوظة (${dataArray.length}) — محفوظة لمدة سنة`
+                : `متاح ${availableCount} وحدة حالياً`;
+
+            const overValues = dataArray
+                .filter(r => !(r[11]||"").includes("بيع") && !(r[11]||"").includes("تعاقد"))
+                .map(r => parseFloat(r[7]) || 0)
+                .filter(v => v > 0);
+            const avgOver = overValues.length > 0 ? overValues.reduce((a, b) => a + b, 0) / overValues.length : 0;
             
             let h = '';
             dataArray.forEach((r, index) => {
-                let img = (r[12] && r[12].includes('drive')) ? `https://drive.google.com/thumbnail?sz=1000&id=${r[12].split('id=')[1]}` : r[12];
+                const uid = getUnitUid(r);
+                const isSaved = Boolean(favoritesMap[uid]);
+                const isCompared = compareIds.includes(uid);
+
+                let fbVideoUrl = getFacebookVideoUrl(r);
+                let rawImg = (r[16] && r[16].trim().startsWith('http')) ? r[16].trim() : '';
+                let img = extractDriveImage(rawImg);
+
                 let status = (r[11]||"").toString().trim();
                 let isSold = status.includes("بيع") || status.includes("تعاقد");
                 
@@ -597,21 +1214,37 @@
                 let yearsCount = parseInt(r[9]) || 0;
                 let displayYears = (yearsCount === 0) ? "كاش بالكامل" : yearsCount + " سنوات";
                 let instPayment = r[10] || '--';
+                let isSpecialOver = !isSold && over > 0 && avgOver > 0 && over <= avgOver * 0.85;
                 
                 let bldLabel = "عمارة", aptLabel = "شقة";
-                if(r[1].includes("زاهية")) { bldLabel = "منطقة"; aptLabel = "فيلا"; }
-                else if(r[1].includes("تجارية")) { bldLabel = "مبنى"; aptLabel = "محل/مكتب"; }
+                if((r[1]||"").includes("زاهية")) { bldLabel = "منطقة"; aptLabel = "فيلا"; }
+                else if((r[1]||"").includes("تجارية")) { bldLabel = "مبنى"; aptLabel = "محل/مكتب"; }
 
                 let totalRemaining = totalValue - paid;
 
-                let waMsg = `طلب معاينة عقار:%0Aالمدينة: ${window.curCity}%0Aالمشروع: ${r[1]}%0A${bldLabel}: ${r[2]}%0A${aptLabel}: ${r[3]}%0Aالدور: ${r[4]}%0Aالاتجاه: ${r[5]}%0Aالمساحة: ${r[13]} م²%0Aالمطلوب كاش: ${fmt(cashNow)} ج.م`;
+                let waMsg = `طلب معاينة عقار:%0Aالمدينة: ${r[0] || window.curCity || ''}%0Aالمشروع: ${r[1]}%0A${bldLabel}: ${r[2]}%0A${aptLabel}: ${r[3]}%0Aالدور: ${r[4]}%0Aالاتجاه: ${r[5]}%0Aالمساحة: ${r[13]} م²%0Aالمطلوب كاش: ${fmt(cashNow)} ج.م`;
+                let shareMsg = `شوف الوحدة دي من الفيروز للعقارات:%0A${r[1]} (${r[0] || window.curCity || ''})%0A${bldLabel} ${r[2]} - ${aptLabel} ${r[3]}%0Aالمساحة: ${r[13]} م² | المطلوب كاش: ${fmt(cashNow)} ج.م%0Ahttps://al-fayrouz-realestate.com/`;
 
                 h += `<div class="apt-card ${isSold ? 'is-sold' : 'is-available'}">
                     ${isSold ? `<div class="sold-badge-overlay">تم التعاقد ✓</div>` : ''}
-                    ${img ? `<div class="img-container"><img src="${img}" loading="lazy" style="${isSold ? 'filter:grayscale(1) opacity(0.5);' : ''}"></div>` : ''}
+                    ${img ? `<div class="img-container"><img src="${img}" loading="lazy" onerror="this.parentElement.style.display='none'" style="${isSold ? 'filter:grayscale(1) opacity(0.5);' : ''}"></div>` : ''}
                     <div class="apt-content">
-                        <span class="apt-location">${r[1] || '---'}</span>
-                        <div class="apt-title">${bldLabel} ${r[2] || '--'} • ${aptLabel} ${r[3] || '--'}</div>
+                        <div class="apt-header-row">
+                            <div>
+                                <span class="apt-location">${r[1] || '---'}${r[0] ? ' • ' + r[0] : ''}</span>
+                                <div class="apt-title">${bldLabel} ${r[2] || '--'} • ${aptLabel} ${r[3] || '--'}</div>
+                                <div class="badges-row">
+                                    ${isSpecialOver ? `<span class="deal-tag-badge">✦ أوفر مميز</span>` : ''}
+                                    ${fbVideoUrl ? `<span class="video-tag-badge">🎥 متوفر فيديو معاينة</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="card-top-actions">
+                                <button type="button" class="btn-icon-action ${isSaved ? 'saved' : ''}" onclick="toggleFavorite('${uid.replace(/'/g, "\\'")}')" title="حفظ لمدة سنة">${isSaved ? '⭐ محفوظ' : '☆ حفظ'}</button>
+                                <button type="button" class="btn-icon-action ${isCompared ? 'compared' : ''}" onclick="toggleCompare('${uid.replace(/'/g, "\\'")}')" title="مقارنة">${isCompared ? '✓ قيد المقارنة' : '⚖️ قارن'}</button>
+                                <a href="https://wa.me/?text=${shareMsg}" target="_blank" class="btn-icon-action" title="مشاركة الوحدة">📤</a>
+                            </div>
+                        </div>
+
                         <div class="apt-specs">
                             <div class="spec-item"><span class="spec-label">الدور</span><span class="spec-value">${r[4]||'--'}</span></div>
                             <div class="spec-item"><span class="spec-label">الاتجاه</span><span class="spec-value">${r[5]||'--'}</span></div>
@@ -619,21 +1252,22 @@
                             <div class="spec-item"><span class="spec-label">السعر الكلي</span><span class="spec-value">${fmt(totalValue)} ج.م</span></div>
                             <div class="spec-item"><span class="spec-label">سعر المتر</span><span class="spec-value">${fmt(pricePerMeter)} ج.م</span></div>
                             <div class="spec-item"><span class="spec-label">نظام السداد</span><span class="spec-value">${displayYears}</span></div>
-                            ${yearsCount > 0 ? `<div class="spec-item" style="grid-column: span 2;"><span class="spec-label">دفعة التقسيط الحالية</span><span class="spec-value">${fmt(instPayment)} ج.م</span></div>` : ''}
+                            ${yearsCount > 0 ? `<div class="spec-item" style="grid-column: span 3;"><span class="spec-label">دفعة التقسيط الحالية</span><span class="spec-value">${fmt(instPayment)} ج.م</span></div>` : ''}
                         </div>
 
                         ${(!isSold && yearsCount > 0 && totalRemaining > 0) ? `
                         <div class="calculator-box">
-                            <span class="calc-title">🧮 حاسبة الأقساط المرنة (عدّل وجرّب بنفسك)</span>
-                            <div class="calc-row">
-                                <div class="calc-label-container">
-                                    <span>فترة التقسيط المستهدفة:</span>
-                                    <span id="val-years-${index}" style="color:var(--secondary); font-weight:900;">${yearsCount} سنوات</span>
-                                </div>
-                                <input type="range" id="slider-years-${index}" class="calc-slider" min="1" max="10" value="${yearsCount}" oninput="configureInteractiveInstallment(${index}, ${totalRemaining})">
+                            <div class="calc-header">
+                                <span class="calc-title">🧮 حاسبة الأقساط المرنة</span>
+                                <button type="button" id="calc-mode-btn-${index}" class="calc-mode-toggle" onclick="toggleCalcMode(${index}, ${totalRemaining})">سنوي ⇄</button>
                             </div>
-                            <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:12px; border-top:1px dashed rgba(255,255,255,0.05); padding-top:8px;">
-                                <span style="color:#aaa;">القسط المتوقع الجديد:</span>
+                            <div class="calc-label-container">
+                                <span>فترة التقسيط المستهدفة:</span>
+                                <span id="val-years-${index}" style="color:var(--secondary); font-weight:900;">${yearsCount} سنوات</span>
+                            </div>
+                            <input type="range" id="slider-years-${index}" class="calc-slider" min="1" max="10" value="${yearsCount}" oninput="configureInteractiveInstallment(${index}, ${totalRemaining})">
+                            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12px; border-top:1px dashed rgba(255,255,255,0.08); padding-top:8px;">
+                                <span style="color:#aaa;">القسط المتوقع:</span>
                                 <span id="calc-result-${index}" style="color:var(--available); font-weight:900;">${fmt(instPayment)} ج.م</span>
                             </div>
                         </div>
@@ -641,38 +1275,100 @@
 
                         <div class="price-box-container">
                             <div class="price-line"><span class="pl-label">المدفوع:</span><span class="pl-val" style="color:#eee">${fmt(paid)} ج.م</span></div>
-                            <div class="price-line"><span class="pl-label">الأوفر:</span><span class="pl-val" style="color:#ef5350">+ ${fmt(over)} ج.m</span></div>
-                            <div style="margin-top:15px; background:${isSold ? 'rgba(255,17,0,0.1)' : 'rgba(57,255,20,0.1)'}; padding:15px; border-radius:12px; border:2px solid ${isSold ? 'var(--sold)' : 'var(--available)'}; text-align:center;">
-                                <div style="color:${isSold ? 'var(--sold)' : 'var(--available)'}; font-weight:900; font-size:15px;">المطلوب كاش حالياً</div>
-                                <div style="color:#fff; font-size:24px; font-weight:900;">${fmt(cashNow)} ج.م</div>
+                            <div class="price-line"><span class="pl-label">الأوفر:</span><span class="pl-val" style="color:#ff5252">+ ${fmt(over)} ج.م</span></div>
+                            <div style="margin-top:12px; background:${isSold ? 'rgba(255,42,42,0.1)' : 'rgba(0,230,118,0.1)'}; padding:14px; border-radius:14px; border:1.5px solid ${isSold ? 'var(--sold)' : 'var(--available)'}; text-align:center;">
+                                <div style="color:${isSold ? 'var(--sold)' : 'var(--available)'}; font-weight:900; font-size:14px;">المطلوب كاش حالياً</div>
+                                <div style="color:#fff; font-size:23px; font-weight:900;">${fmt(cashNow)} ج.م</div>
                             </div>
                         </div>
-                        ${isSold ? 
-                            `<div style="text-align:center; padding:16px; background:#222; color:#555; border-radius:15px; font-weight:900;">هذه الوحدة غير متاحة</div>` : 
-                            `<a href="https://wa.me/201212229797?text=${waMsg}" class="btn-preview-neon">طلب معاينة</a>`
-                        }
+
+                        <div class="action-buttons-stack">
+                            ${fbVideoUrl ? `
+                                <a href="${fbVideoUrl}" target="_blank" rel="noopener noreferrer" class="btn-fb-video">
+                                    <svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:#fff;"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                                    شاهد فيديو الشقة
+                                </a>
+                            ` : ''}
+
+                            ${isSold ? 
+                                `<div style="text-align:center; padding:14px; background:#1c2126; color:#666; border-radius:14px; font-weight:900;">هذه الوحدة غير متاحة</div>` : 
+                                `<a href="https://wa.me/201212229797?text=${waMsg}" target="_blank" class="btn-preview-neon">طلب معاينة عبر واتساب</a>`
+                            }
+                        </div>
                     </div>
                 </div>`;
             });
-            list.innerHTML = h || '<div style="text-align:center; padding:50px; color:#888;">لا توجد وحدات تطابق خيارات التصفية الحالية</div>';
+            list.innerHTML = h || `<div style="text-align:center; padding:45px 20px; color:#9aa5b1; grid-column:span 2; background:rgba(22,27,32,0.7); border-radius:20px; border:1px dashed rgba(212,175,55,0.3);">
+                <div style="margin-bottom:12px; font-weight:800;">${activeQuickPill === 'saved' ? 'لا توجد وحدات محفوظة حالياً — اضغط "☆ حفظ" على أي وحدة لتبقى معك لمدة سنة' : 'لا توجد وحدات تطابق خيارات التصفية الحالية'}</div>
+                <a href="https://wa.me/201212229797?text=${encodeURIComponent('مرحباً الفيروز للعقارات، أرغب في ترشيح وحدات مناسبة في ' + (window.curCity || 'المنصورة الجديدة / دمياط الجديدة'))}" target="_blank" style="display:inline-block; background:var(--secondary); color:#000; padding:10px 20px; border-radius:12px; font-weight:900; text-decoration:none; font-size:13px;">اطلب ترشيح مخصص عبر واتساب</a>
+            </div>`;
         }
 
-        function goToStep2(c) { window.curCity = c; switchStep('step2'); let projects = c === 'المنصورة الجديدة' ? ['جنة', 'سكن مصر', 'زاهية', 'إسكان ساحلي', 'تجارية وإدارية'] : ['جنة', 'سكن مصر', 'دار مصر', 'أهالي', 'تجارية وإدارية']; let html = ''; projects.forEach(p => html += `<div class="card-project" onclick="showU('${p}')">${p}</div>`); document.getElementById('projectButtons').innerHTML = html; }
-        function showU(kw) { switchStep('step3'); render(kw); }
+        function goToStep2(c) {
+            window.curCity = c;
+            document.getElementById('selectedCityTitle').innerText = `مشاريع ${c}`;
+            switchStep('step2', true);
+            let projects = c === 'المنصورة الجديدة' ? ['جنة', 'سكن مصر', 'زاهية', 'إسكان ساحلي', 'تجارية وإدارية'] : ['جنة', 'سكن مصر', 'دار مصر', 'أهالي', 'تجارية وإدارية'];
+            let html = '';
+            projects.forEach(p => {
+                let count = allData.filter(r => {
+                    if (!r[0]) return false;
+                    let st = (r[11]||"").toString().trim();
+                    return (r[0]||"").trim() === c && (r[1]||"").includes(p) && st !== "تحت المراجعة" && st !== "لمعرض بعد" && st !== "لم تعرض بعد" && !st.includes("بيع") && !st.includes("تعاقد");
+                }).length;
+                html += `<div class="card-project" onclick="showU('${p}')">
+                    <span>${p}</span>
+                    <span class="proj-count-sub">${count > 0 ? count + ' متاح' : 'استعرض الوحدات'}</span>
+                </div>`;
+            });
+            document.getElementById('projectButtons').innerHTML = html;
+        }
+
+        function showU(kw) {
+            switchStep('step3', true);
+            render(kw, false);
+        }
         
-        function switchStep(stepId) {
+        function switchStep(stepId, pushHistory = false) {
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.add('hidden');
             document.getElementById('step3').classList.add('hidden');
             document.getElementById(stepId).classList.remove('hidden');
+
+            const container = document.getElementById('mainContainer');
+            if (stepId === 'step3') container.classList.add('wide-mode');
+            else container.classList.remove('wide-mode');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pushHistory) history.pushState({ step: stepId }, '');
         }
 
         function goBack(stepNum) {
-            if (stepNum === 1) switchStep('step1');
-            else if (stepNum === 2) switchStep('step2');
+            if (stepNum === 1) {
+                window.curCity = '';
+                switchStep('step1', true);
+            } else if (stepNum === 2) {
+                if (!window.curCity) {
+                    switchStep('step1', true);
+                } else {
+                    switchStep('step2', true);
+                }
+            }
         }
 
-        window.onload = fetchD;
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.step) {
+                switchStep(event.state.step, false);
+            } else {
+                switchStep('step1', false);
+            }
+        });
+
+        window.onload = () => {
+            updateSavedBadge();
+            history.replaceState({ step: 'step1' }, '');
+            fetchD();
+        };
     </script>
 </body>
 </html>
